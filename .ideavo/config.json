@@ -1,0 +1,59 @@
+{
+  "systemSetup": [],
+  "templateName": "custom",
+  "projectDependencies": [
+    {
+      "name": "Install Dependencies",
+      "command": "pnpm install --frozen-lockfile"
+    }
+  ],
+  "codeChecks": [
+    {
+      "name": "Typecheck",
+      "command": "pnpm run typecheck"
+    }
+  ],
+  "buildSteps": [
+    {
+      "name": "Build Project",
+      "command": "pnpm --filter @workspace/portfolio run build"
+    }
+  ],
+  "runStep": [
+    {
+      "name": "Run Dev Server",
+      "command": "vite --config artifacts/portfolio/vite.config.ts --host 0.0.0.0 --port 3000",
+      "port": 3000
+    }
+  ],
+  "deploySteps": [
+    {
+      "name": "Deploy to Vercel",
+      "command": "vercel deploy"
+    }
+  ],
+  "cleanupFiles": [
+    "artifacts/portfolio/dist/",
+    "artifacts/portfolio-src/dist/",
+    "artifacts/portfolio-bak/dist/"
+  ],
+  "packageManager": "pnpm",
+  "envPaths": [
+    {
+      "name": "default",
+      "path": ".env"
+    },
+    {
+      "name": "portfolio",
+      "path": "artifacts/portfolio/.env"
+    },
+    {
+      "name": "portfolio-src",
+      "path": "artifacts/portfolio-src/.env"
+    },
+    {
+      "name": "portfolio-bak",
+      "path": "artifacts/portfolio-bak/.env"
+    }
+  ]
+}
